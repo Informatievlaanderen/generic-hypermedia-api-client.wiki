@@ -1,3 +1,7 @@
+# TODO
+
+De building block lijkt te werken, maar dit kan zeker nog properder opgelost worden!
+
 ## Constructor
 
 Een constructor van een MetadataHandler verwacht **4** argumenten. Als eerste wordt een _callback_ verwacht, die zal opgeroepen worden op het einde van het programma. Als tweede argument wordt een _instantie_ van een _ApiClient_ verwacht. Als derde argument wordt een _boolean_ verwacht. Deze geeft aan of een eventuele documentatielink, als die gevonden wordt, moet gevolgd worden of niet. Het laatste argument is een stream die moet meegegeven worden.
