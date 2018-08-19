@@ -1,18 +1,18 @@
 # TODO
 
-De building block lijkt te werken, maar dit kan zeker nog properder opgelost worden!
+* Controle prioriteiten van de URLs
 
 ## Constructor
 
-Een constructor van een MetadataHandler verwacht **4** argumenten. Als eerste wordt een _callback_ verwacht, die zal opgeroepen worden op het einde van het programma. Als tweede argument wordt een _instantie_ van een _ApiClient_ verwacht. Als derde argument wordt een _boolean_ verwacht. Deze geeft aan of een eventuele documentatielink, als die gevonden wordt, moet gevolgd worden of niet. Het laatste argument is een stream die moet meegegeven worden.
+Een constructor van een MetadataHandler verwacht **4** argumenten. Als eerste wordt een _callback_ verwacht, deze zal opgeroepen worden op het einde van het programma. Als tweede argument wordt een _instantie_ van een _ApiClient_ verwacht. Als derde argument wordt een _boolean_ verwacht. Deze geeft aan of een eventuele documentatielink, als die gevonden wordt, moet gevolgd worden of niet. Het laatste argument is een stream die moet meegegeven worden.
 
 ## stream: _subjectStream
 
-Deze stream wordt gebruikt om links (URLs) die ontdekt worden via een void:subset predicate in de ApiClient naar alle handlers door te sturen. De handlers hebben een 'data' event op deze stream, wanneer dit event getriggerd wordt zal elke handler de nieuwe URL toevoegen aan een array van subjectURLs. Elke URL in deze array kan als subject optreden van een quad. 
+Deze stream wordt gebruikt om links (URLs) die ontdekt worden via een void:subset predicate in de ApiClient naar alle handlers door te sturen. De handlers hebben een 'data' event op deze stream, wanneer dit event getriggerd wordt zal elke handler de nieuwe URL toevoegen aan een array van subjectURLs. Elke URL in deze array kan als subject optreden van een quad. Enkel als dit het geval is, kan de quad tot het resultaat-object behoren.
 
 ## onFetch-methode
 
-In deze methode wordt gecontroleerd of er tussen de HTTP headers van de repons een `Link` header zit. Als dit het geval is, dan bevat de `Link` header, de URL naar de API documentatie. Deze wordt opgenomen in het resultaat-object. Indien werd aangegeven dat deze link gevolgd moet worden, dan wordt hij toegevoegd aan de _subjectStream_, zodat andere handlers hem kunnen toevoegen aan hun array, subjectURLs. Daarnaast wordt ook de _fetch_-methode van de ApiClient opgeroepen met deze URL.
+In deze methode wordt gecontroleerd of er tussen de HTTP headers van de response een `Link` header zit. Als dit het geval is, dan bevat de `Link` header, de URL naar de API documentatie. Deze wordt opgenomen in een tijdelijk object waar quads terechtkomen waar het subject en predicaat van gekend zijn. Indien werd aangegeven dat deze link gevolgd moet worden, dan wordt hij toegevoegd aan de _subjectStream_, zodat andere handlers hem kunnen toevoegen aan hun array, subjectURLs.
 
 ## onQuad-methode
 
@@ -24,10 +24,14 @@ Telkens deze methode opgeroepen wordt, wordt ook voor elke URL in subjectURLs ge
 
 ## checkPredicates-methode
 
-Deze methode krijgt als parameters een quad en een callback. De methode controleert de predicaten van de quads. Sommige quads hebben als object geen Literal maar een Blank- of NamedNode. Als er voor één van deze quads een match is, dan zullen we deze quad apart bijhouden, in een array. Teruggeven in de callback is niet nodig, want hij bevat geen waardevolle informatie. Deze quad zal wel nuttig zijn voor andere quads die zich als het ware binnen die quad bevinden, namelijk om te weten tot welke pagina (URL) ze behoren.
+Deze methode krijgt als parameters een quad en een callback. De methode controleert de predicaten van de quads. Sommige quads hebben als object geen Literal maar een Blank- of NamedNode. Als er voor één van deze quads een match is, dan zullen we deze quad apart bijhouden, in een array. Teruggeven in de callback is niet nodig, want hij bevat geen waardevolle informatie. Deze quad zal wel nuttig zijn voor andere quads die zich als het ware binnen die quad bevinden, namelijk om te weten tot welke pagina (URL) ze behoren. Quads waarvan hun object een Literal is en een match vormen, worden in de callback teruggegeven.
 
 ## onEnd-methode
 
+Deze methode overloopt alle quads in de array waarvan hun object geen Literal is. Voor elk object van zo'n quad wordt gekeken of deze een key is in het object met quads die nog niet geïdentificeerd zijn. Als dit het geval is, dan worden deze toegevoegd aan het tijdelijk object waarin quads zitten waarvan het subject en predicaat is gekend.
+
 Deze methode gaat alle quads in de array, dit zijn dus quads waarvan het object geen Literal is, gaan overlopen. Voor elk object van zo'n quad wordt gekeken of deze een key is in het object met quads die nog niet geïdentificeerd zijn. Als dit het geval is, dan worden deze toegevoegd aan het resultaat-object.
 
-Op het einde wordt het resultaat-object teruggegeven naar de ApiClient.
+Daarna wordt het resultaat-object opgesteld. Voor elk metadataveld wordt nagegaan welke waarde de hoogste prioriteit heeft (laagste index). Deze waarde zal dan opgenomen worden in het resultaat-object.
+
+Als laatste wordt gekeken of het metadataveld 'apiDocumentation' is ingevuld. Als dit het geval is, dan bevat deze een link naar de api documentatie. Als in de constructor `true` werd meegegeven als waarde voor `followDocumentationLink`, dan zal deze link een de array subjectURLs toegevoegd worden en zal deze URL ook in de fetch-methode gestoken worden. Als de documentatielink niet dient gevolgd te worden of als er geen waarde voor is, dan wordt de callback opgeroepen en het resultaat-object daarin meegegeven.
