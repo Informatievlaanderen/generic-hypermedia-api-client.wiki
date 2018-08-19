@@ -4,3 +4,7 @@ Hieronder staan de verschillende bouwblokken van de Generieke Hypermedia API. El
 * [Paginering](https://github.com/ddvlanck/LinkedData/wiki/PaginationHandler)
 * [Taal](https://github.com/ddvlanck/LinkedDate/wiki/LanguageHandler)
 * [Versionering](https://github.com/ddvlanck/LinkedData/wiki/VersioningHandler)
+
+Om gebruik te kunnen maken van deze bouwblokken is een ApiClient voorzien. Meer info over deze client vind je hier:
+
+* [ApiClient](https://github.com/ddvlanck/LinkedData/wiki/ApiClient)
