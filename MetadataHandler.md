@@ -1,6 +1,7 @@
 # TODO
 
 * Controle prioriteiten van de URLs
+* URLs : relatief of absoluut?
 
 ## Constructor
 
