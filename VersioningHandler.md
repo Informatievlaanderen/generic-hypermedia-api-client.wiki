@@ -1,3 +1,5 @@
+Voorlopig is er nog geen dummydata om het semantisch deel van deze handler te testen. Op dit moment wordt enkel door de server gesimuleerd of het om een temporele versionering of atemporele versionering gaat. Afhankelijk van de versionering, wordt een andere URL teruggegeven.
+
 ## Constructor
 
 Een constructor van een VersioningHandler verwacht **4** argumenten. Het eerste argument is een _callback_, die wordt opgeroepen op het einde van de constructor. Het tweede argument is een instantie van een _ApiClient_, het derde argument een _datetime_ en als laatste een boolean. De boolean geeft aan of de links die teruggegeven worden in de HTTP headers, dienen gevolgd te worden of niet. 
