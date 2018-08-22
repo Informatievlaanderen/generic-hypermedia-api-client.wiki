@@ -15,10 +15,10 @@ const client = new ApiClient(null);
 
 Aanmaken van ApiClient met _ldfetch_ als fetch-methode en default RDF parser
 ```typescript
-const ldfetch = require('ldfetch.js');
+const ldfetch = require('ldfetch');
 ...
 const client = new ApiClient({
-     fetch: ldfetch
+     fetch: new ldfetch({})
 });
 ```
 
