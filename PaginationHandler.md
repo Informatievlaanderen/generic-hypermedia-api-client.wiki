@@ -1,10 +1,22 @@
 ## Constructor
 
-De constructor van een PaginationHandler verwacht **2** argumenten. Het eerste argument is een _callback_, die pas op het einde van het programma zal opgeroepen worden. Het tweede argument is een _stream_, namelijk de subjectStream afkomstig van de ApiClient.
+De constructor van een PaginationHandler verwacht **2** argumenten:
+* _paginationCallback_ **(verplicht)** = een callback die op het einde van het programma opgeroepen zal worden.
+* _subjectStream_ **(verplicht)** = de subjectstream van de **ApiClient**.
+
+```typescript
+const client = new ApiClient(null);
+const paginationHandler = new PaginationHandler({
+     paginationCallback: (pagedata) => {},
+     subjectStream: client.subjectStream
+});
+```
 
 ## Stream: _subjectStream_
 
-Deze stream wordt gebruikt om links (URLs) die ontdekt worden via een `void:subset` predicate in de ApiClient naar alle handlers door te sturen. De handlers hebben een 'data' event op deze stream, wanneer dit event getriggerd wordt zal elke handler de nieuwe URL toevoegen aan een array van subjectURLs.
+In de ApiClient wordt elke quad gecontroleerd op het `void:subset` predicaat. Als dit predicaat ontdekt wordt in één van de quads. Dan wordt het subject, een URL, van deze quad toegevoegd aan deze stream en ook onderzocht door de fetch-methode op te roepen met deze nieuwe URL. Omdat deze URLs ook informatie kunnen bevatten die nuttig zijn voor een handler moeten deze handlers kennis hebben van deze URLs.
+
+Om die reden wordt de stream doorgegeven naar elke handler die deze nodig heeft. Elke handler hangt dan een listener aan het 'data' event van deze stream. Dit event wordt telkens getriggerd als een URL via een `void:subset` ontdekt wordt en door de ApiClient aan de stream werd toegevoegd. De handler voegt de nieuwe URL dan toe aan een lokale URL. Op die manier heeft een handler kennis van alle URLs (inclusief startURL) die ontdekt werden via een `void:subset`.
 
 ## onFetch-methode
 
