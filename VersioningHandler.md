@@ -2,9 +2,25 @@ Voorlopig is er nog geen dummydata om het semantisch deel van deze handler te te
 
 ## Constructor
 
-Een constructor van een VersioningHandler verwacht **4** argumenten. Het eerste argument is een _callback_, die wordt opgeroepen op het einde van de constructor. Het tweede argument is een instantie van een _ApiClient_, het derde argument een _datetime_ en als laatste een boolean. De boolean geeft aan of de links die teruggegeven worden in de HTTP headers, dienen gevolgd te worden of niet. 
+De constructor van een VersioningHandler verwacht **4** argumenten:
+* _versionCallback_ **(verplicht)** = callback die op het einde van de constructor wordt opgeroepen. Deze bevat een _stream_ om de data terug te streamen naar de ApiClient.
+* _ApiClient_ **(verplicht)**
+* _datetime_ **(verplicht)** = een tijdstip van het type `Date`. De waarde wordt meegegeven in de `Accept-Datetime` header.
+* _followLink_ **(verplicht)** = boolean die aangeeft of de links (URLs), die teruggegeven worden in de HTTP headers, al dan niet gevolgd moeten worden.
 
-In de constructor wordt ook een readable stream aangemaakt, die wordt meegegeven aan de callback methode.
+```typescript
+const client = new ApiClient(null);
+const versioningHandler = new VersioningHandler({
+     versionCallback: (version) => {
+          version.stream.on('data', (data) => {
+               //Kies wat je wil doen met de ontvangen data    
+          }
+     },
+     apiClient: client,
+     datetime: new Date(2018, 8, 22, 14, 35 );      //Datum: 22 augustus 2018, 14:35
+     followLink: true
+});
+```
 
 ## onFetch-methode
 
