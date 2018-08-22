@@ -1,6 +1,20 @@
 ## Constructor
 
-De constructor van een LanguageHandler verwacht **2** argumenten. Het eerste argument is een _callback_, deze wordt reeds opgeroepen in de constructor en zal een stream teruggeven naar de client. Het tweede argument is de waarde van een `Accept-Language` header. Deze string moet dus in **correct formaat** worden meegegeven.
+De constructor van een LanguageHandler verwacht **2** argumenten:
+* _languageCallback_ **(verplicht)** = callback die wordt opgeroepen in de constructor en een _stream_ zal teruggeven naar de ApiClient.
+* _acceptLanguageHeader_ **(verplicht)** = de value die de `Accept-Language` header zal meekrijgen bij het requesten van de URL. Deze header MOET in **correct formaat** worden meegegeven.
+
+```typescript
+const client = new ApiClient(null);
+const languageHandler = new LanguageHandler({
+     languageCallback: (language) => {
+          language.stream.on('data', (data) => {
+               //Kies wat je wil doen met de ontvangen data
+          }
+     },
+     acceptLanguageHeader: 'nl-be,en;q=0.8'     //Voorbeeld van een value voor de Accept-Language header
+});
+```
 
 ## onFetch-methode
 
