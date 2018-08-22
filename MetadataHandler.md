@@ -5,14 +5,19 @@
 
 ## Constructor
 
-Een constructor van een MetadataHandler verwacht **4** argumenten:
+Een constructor van een MetadataHandler verwacht **3** argumenten:
 * _MetadataCallback_ **(verplicht)** = een callback die op het einde van het programma wordt opgeroepen
 * _ApiClient_ **(verplicht)**
-* _followDocumentationLink_ **(optioneel)** = een boolean die aangeeft of een documentatielink, bij ontdekken, gevolgd moet worden of niet.
+* _followDocumentationLink_ **(optioneel)** = een boolean die aangeeft of een documentatielink, bij ontdekken, gevolgd moet worden of niet. Indien deze niet wordt meegegeven wordt hij default op _false_ ingesteld.
 
-## stream: _subjectStream
-
-Deze stream wordt gebruikt om links (URLs) die ontdekt worden via een void:subset predicate in de ApiClient naar alle handlers door te sturen. De handlers hebben een 'data' event op deze stream, wanneer dit event getriggerd wordt zal elke handler de nieuwe URL toevoegen aan een array van subjectURLs. Elke URL in deze array kan als subject optreden van een quad. Enkel als dit het geval is, kan de quad tot het resultaat-object behoren.
+```typescript
+const client = new ApiClient(null);
+const metadataHandler = new MetadataHandler({
+     metadataCallback: (metadata) => {},
+     apiClient: client,
+     followDocumentationLink: true
+});
+```
 
 ## onFetch-methode
 
