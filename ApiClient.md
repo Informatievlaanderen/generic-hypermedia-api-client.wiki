@@ -2,9 +2,25 @@ De ApiClient moet gebruikt worden om gebruik te kunnen maken van de bouwblokken.
 
 ## Constructor
 
-Een constructor van een ApiClient **kan 2** argumenten bevatten, maar dit is niet verplicht. Een eerste argument kan een _eigen fetch-methode_ zijn. Een client kan zijn eigen fetch-methode geschreven hebben en deze willen gebruiken. Een tweede argument kan een _eigen rdf parser_ zijn. Een client kan zijn eigen rdf parser hebben geschreven en deze willen gebruiken.
+Een constructor van een ApiClient verwacht **2** argumenten:
+* _fetch_ **(optioneel)** = een eigen fetch-methode
+* _rdfParser_ **(optioneel)** = eigen RDF parser
 
-Indien geen argumenten worden meegegeven, dan worden altijd de default methodes gebruikt. In het geval van de fetch-methode zal de **Fetch API** gebruikt worden, bij de rdf parser, worden **rdf-ext** en **rdf-formats-common** gebruikt.
+Het is dus niet verplicht om deze 2 parameters in te vullen. Bij het ontbreken van de _fetch_ parameter, wordt default gebruik gemaakt van de **Fetch API**. Indien een RDF parser ontbreekt, wordt default gebruik gemaakt van **rdf-ext** en **rdf-formats-common**.
+
+Aanmaken van ApiClient met de default fetch en RDF parser
+```typescript
+const client = new ApiClient(null);
+```
+
+Aanmaken van ApiClient met _ldfetch_ als fetch-methode en default RDF parser
+```typescript
+const ldfetch = require('ldfetch.js');
+...
+const client = new ApiClient({
+     fetch: ldfetch
+});
+```
 
 In de constructor wordt ook een nieuwe stream, subjectStream aangemaakt. Deze stream zal door de handlers worden gebruikt om te luisteren naar nieuwe URLs die onderzocht moeten worden. De handler voegt dan de te onderzoeken URL toe aan een lokale array, subjectURLs.
 
