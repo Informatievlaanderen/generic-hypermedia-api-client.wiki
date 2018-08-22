@@ -8,7 +8,7 @@
 Een constructor van een MetadataHandler verwacht **3** argumenten:
 * _MetadataCallback_ **(verplicht)** = een callback die op het einde van het programma wordt opgeroepen
 * _ApiClient_ **(verplicht)**
-* _followDocumentationLink_ **(optioneel)** = een boolean die aangeeft of een documentatielink, bij ontdekken, gevolgd moet worden of niet. Indien deze niet wordt meegegeven wordt hij default op _false_ ingesteld.
+* _followDocumentationLink_ **(optioneel)** = een boolean die aangeeft of een documentatielink, bij ontdekken, gevolgd moet worden of niet. Indien deze niet wordt meegegeven wordt deze default op **false** ingesteld.
 
 ```typescript
 const client = new ApiClient(null);
