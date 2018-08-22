@@ -5,7 +5,10 @@
 
 ## Constructor
 
-Een constructor van een MetadataHandler verwacht **4** argumenten. Als eerste wordt een _callback_ verwacht, deze zal opgeroepen worden op het einde van het programma. Als tweede argument wordt een _instantie_ van een _ApiClient_ verwacht. Als derde argument wordt een _boolean_ verwacht. Deze geeft aan of een eventuele documentatielink, als die gevonden wordt, moet gevolgd worden of niet. Het laatste argument is een stream die moet meegegeven worden.
+Een constructor van een MetadataHandler verwacht **4** argumenten:
+* _MetadataCallback_ **(verplicht)** = een callback die op het einde van het programma wordt opgeroepen
+* _ApiClient_ **(verplicht)**
+* _followDocumentationLink **(optioneel)** = een boolean die aangeeft of een documentatielink, bij ontdekken, gevolgd moet worden of niet.
 
 ## stream: _subjectStream
 
