@@ -5,6 +5,7 @@ Hieronder staan de verschillende bouwblokken van de Generieke Hypermedia API. El
 * [Taal](https://github.com/ddvlanck/generic-hypermedia-api-client/wiki/LanguageHandler)
 * [Versionering](https://github.com/ddvlanck/generic-hypermedia-api-client/wiki/VersioningHandler)
 * [Full Text Search](https://github.com/ddvlanck/generic-hypermedia-api-client/wiki/FullTextSearchHandler)
+* [CRUD](https://github.com/ddvlanck/generic-hypermedia-api-client/wiki/CRUD)
 
 Om gebruik te kunnen maken van deze bouwblokken is een ApiClient voorzien. Meer info over deze client vind je hier:
 
