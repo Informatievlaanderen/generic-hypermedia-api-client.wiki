@@ -1,1 +1,35 @@
-# TODO
+# Constructor
+
+Een constructor van een FullTextSearchHandler verwacht **4** argumenten:
+* _callback_ **(verplicht)** = een callback die op het einde van de constructor wordt opgeroepen en een _stream_ zal teruggeven.
+* _apiClient_ **(verplicht)**
+* _queryValues_ **(verplicht)** = een array die waarden bevat die als values worden meegegeven in de querystring.
+* _queryKeys_ **(optioneel)** = een array die waarden bevat die als keys worden meegegeven in de querystring
+
+Belangrijk is dat als een array voor _queryKeys_ meegegeven wordt, dat deze dezelfde lengte heeft als de array die voor _queryValues_ wordt meegegeven én dat key-value met elkaar overeenstemmen.
+
+Op het einde van de constructor wordt de callback opgeroepen en wordt een stream meegegeven.
+
+## onFetch-methode
+
+Deze methode wordt niet gebruikt voor deze handler.
+
+## onQuad-methode
+
+In deze methode moet een onderscheid gemaakt worden tussen de URL die als eerste wordt opgevraagd en de URL met parameters die daarna zal worden opgevraagd. Dit wordt opgelost met een _boolean_.
+
+In eerste instantie komt men in het eerst deel van de methode terecht. Hier gaat met voor elke URL in de array _subjectURLs_ gaan kijken of er een match is met de quad die net is binnengekomen. Als dit het geval is, dan wordt deze quad verwerkt en bij data, dit kan de `templateURL` of een `templateKey` zijn, wordt de data bijgehouden.
+
+Het is ook mogelijk dat quads wel een match opleveren, maar dat hun subject nog niet gekend is, deze worden dan bijgehouden in een ander tijdelijk object. Er wordt dus telkens gekeken of er quads in dat ander tijdelijk object zitten waarvan hun subject gelijk is aan 1 van de URLs in de array _subjectURLs_.
+
+Indien de URL met parameters wel reeds gerequest werd, dan komt men in het tweede deel van de methode terecht waar de quads teruggestreamd worden naar de client.
+
+## onEnd-methode
+
+Deze methode heeft enkel nut wanneer de URL met parameters nog niet is gerequest. In dat geval wordt gekeken naar de `templateURL` en de ontdekte `templateKeys` hiervoor. Alles _queryValues_ die werden meegegeven in de constructor worden nu toegekend aan de ontdekte `templateKeys`.
+
+Daarna wordt de URL met parameters opgesteld en vervolgens gerequest.
+
+## Opmerking
+
+De FullTextSearchHandler zal enkel gebruikt worden als de `Content-Type` van de response een RDF-formaat is. Indien de `Content-Type` JSON of nog iets anders is, dan wordt dit afghandeld in de `ApiClient`.
