@@ -33,3 +33,7 @@ Daarna wordt de URL met parameters opgesteld en vervolgens gerequest.
 ## Opmerking
 
 De FullTextSearchHandler zal enkel gebruikt worden als de `Content-Type` van de response een RDF-formaat is. Indien de `Content-Type` JSON of nog iets anders is, dan wordt dit afghandeld in de `ApiClient`.
+
+In het geval van JSON is de key `filter` en zal de querystring er als volgt uitzien: `?filter=value`. Indien de client meerdere queryValues meegeeft, is hij ook verplicht om queryKeys mee te geven. De querystring voor JSON zal er dan als volgt uitzien: `?filter[key1]=value1&filter[key2]=value2`.
+
+Als het nog een ander formaat is, dan is de client verplicht om zowel _queryValues_ als _queryKeys_ mee te geven. De querystring zal er dan als volgt uitzien: `?key1=value1&key2=value2`.
