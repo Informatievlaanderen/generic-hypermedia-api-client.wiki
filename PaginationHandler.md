@@ -7,10 +7,12 @@ De constructor van een PaginationHandler verwacht **2** argumenten:
 ```typescript
 const client = new ApiClient(null);
 const paginationHandler = new PaginationHandler({
-     paginationCallback: (pagedata) => {},
+     paginationCallback: (pagedata) => { console.log(pagedata) },
      subjectStream: client.subjectStream
 });
 ```
+
+De _callback_ geeft een object terug, het volstaat om `console.log(pagedata)` te doen om de inhoud van dit object te bekijken.
 
 ## Stream: _subjectStream_
 
