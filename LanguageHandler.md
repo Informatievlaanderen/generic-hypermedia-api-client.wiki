@@ -16,6 +16,8 @@ const languageHandler = new LanguageHandler({
 });
 ```
 
+De _callback_ geeft een stream terug. Het is de stream die de data zal teruggeven. De client moet zich op het 'data' event van die stream subscriben. Het volstaat dan om `console.log(data)` te doen wanneer het 'data' event getriggerd wordt.
+
 ## onFetch-methode
 
 In deze methode worden de HTTP headers van de respons gecontroleerd. Wanneer we statuscode `200` terugkrijgen weten we dat de server ons één van de talen, die we meestuurden in de `Accept-Language` header, kan aanbieden. De gekozen taal bevindt zich in de `Content-Language` header van de respons. De gekozen taal wordt via de stream teruggegeven aan de client.
