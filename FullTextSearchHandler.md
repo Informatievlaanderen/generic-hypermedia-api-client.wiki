@@ -25,12 +25,14 @@ Voorbeeld van een FTS mét _queryKeys_ :
 ```typescript
 const client = new ApiClient(null);
     const fullTextSearchHandler = new FullTextSearchHandler({
-        callback: (data) => {},
+        callback: (data) => { console.log(data) },
         apiClient: client,
         queryValues: ['Bob', 'Koffie'],
         queryKeys: ['Naam', 'Voorkeur']
     });
 ```
+
+De _callback_ geeft een object terug, het volstaat om `console.log(data)` uit te voeren om de data te bekijken.
 
 ## onFetch-methode
 
