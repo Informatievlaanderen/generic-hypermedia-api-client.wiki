@@ -1,6 +1,6 @@
 # Constructor
 
-Een constructor van een FullTextSearchHandler verwacht **4** argumenten:
+Een constructor van een FullTextSearchHandler (FTS) verwacht **4** argumenten:
 * _callback_ **(verplicht)** = een callback die op het einde van de constructor wordt opgeroepen en een _stream_ zal teruggeven.
 * _apiClient_ **(verplicht)**
 * _queryValues_ **(verplicht)** = een array die waarden bevat die als values worden meegegeven in de querystring.
@@ -9,6 +9,28 @@ Een constructor van een FullTextSearchHandler verwacht **4** argumenten:
 Belangrijk is dat als een array voor _queryKeys_ meegegeven wordt, dat deze dezelfde lengte heeft als de array die voor _queryValues_ wordt meegegeven én dat key-value met elkaar overeenstemmen.
 
 Op het einde van de constructor wordt de callback opgeroepen en wordt een stream meegegeven.
+
+Voorbeeld van een FTS zonder _queryKeys_ : 
+```typescript
+const client = new ApiClient(null);
+    const fullTextSearchHandler = new FullTextSearchHandler({
+        callback: (data) => {},
+        apiClient: client,
+        queryValues: ['Bob', 'Pieter', 'Ruben']
+    });
+```
+In dit geval gaat de client ervan uit dat de `Content-Type` van de respons in een RDF-formaat is. (zie opmerking onderaan!).
+
+Voorbeeld van een FTS mét _queryKeys_ : 
+```typescript
+const client = new ApiClient(null);
+    const fullTextSearchHandler = new FullTextSearchHandler({
+        callback: (data) => {},
+        apiClient: client,
+        queryValues: ['Bob', 'Koffie'],
+        queryKeys: ['Naam', 'Voorkeur']
+    });
+```
 
 ## onFetch-methode
 
