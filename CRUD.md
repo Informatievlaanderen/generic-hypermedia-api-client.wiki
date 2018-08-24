@@ -26,4 +26,5 @@ Als eerste wordt nagegaan of er nog data in _unidentifiedQuads_ waarvan hun subj
 Daarna wordt alle data uit het tijdelijk object _crudOperations_ gehaald en wordt deze teruggegeven naar de client als een array. De array bevat objecten van de volgende vorm:
 * `{ expects: '...', method: '...'}`
 * `{ method: '...' }`
+
 Immers niet voor iedere methode zal een `hydra:expects` gedefinieerd zijn. De client kan er wel van uitgaan dat in elk object de key `method` aanwezig zal zijn.
