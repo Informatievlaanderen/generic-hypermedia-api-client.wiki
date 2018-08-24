@@ -22,6 +22,8 @@ const versioningHandler = new VersioningHandler({
 });
 ```
 
+De _callback_ geeft een stream terug. Het is de stream die de data teruggeeft, de client moet zich inschrijven op het 'data' event van de stream. Het volstaat om `console.log(data)` te doen wanneer het 'data' event getriggerd wordt om de data te bekijken.
+
 ## onFetch-methode
 
 Deze methode gaat in eerste instantie gaan checken of de HTTP headers een `Memento-Datetime` veld bevatten. Als dit het geval is, dan hebben we te maken met _temporele_ versionering. De URL naar een andere versie bevindt zich dan in de `Link` header. 
