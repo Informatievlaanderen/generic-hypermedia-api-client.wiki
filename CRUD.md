@@ -3,6 +3,15 @@
 Een constructor van een CRUDHandler verwacht **1** argument:
 * _crudCallback_ **(verplicht)** = een callback die in de onEnd-methode zal worden opgeroepen.
 
+```typescript
+const client = new ApiClient(null);
+const crud = new CRUDHandler({
+        crudCallback: (crud) => { console.log(crud) }
+});
+```
+
+De _callback_ geeft een array van objecten terug. Het volstaat om `console.log(crud)` te doen om de inhoud van de array te bekijken.
+
 ## onFetch-methode
 
 In deze methode wordt gekeken naar de HTTP headers van de respons. Er wordt op zoek gegaan naar de `Allow` header. Als deze aanwezig is, dan worden meteen alle _operaties_ gevonden die worden toegelaten op deze URL.
