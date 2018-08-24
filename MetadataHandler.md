@@ -12,7 +12,7 @@ Een constructor van een MetadataHandler verwacht **3** argumenten:
 ```typescript
 const client = new ApiClient(null);
 const metadataHandler = new MetadataHandler({
-     metadataCallback: (metadata) => {},
+     metadataCallback: (metadata) => { console.log(metadata) },
      apiClient: client,
      followDocumentationLink: true
 });
