@@ -19,6 +19,8 @@ const metadataHandler = new MetadataHandler({
 });
 ```
 
+De _callback_ geeft een object terug, het volstaat om `console.log(metadata)` te doen om de inhoud van dit object te bekijken.
+
 ## onFetch-methode
 
 In deze methode wordt gecontroleerd of er tussen de HTTP headers van de response een `Link` header zit. Als dit het geval is, dan bevat de `Link` header, de URL naar de API documentatie. Deze wordt opgenomen in een tijdelijk object waar quads terechtkomen waar het subject en predicaat van gekend zijn. Indien werd aangegeven dat deze link gevolgd moet worden, dan wordt hij toegevoegd aan de _subjectStream_, zodat andere handlers hem kunnen toevoegen aan hun array, subjectURLs.
