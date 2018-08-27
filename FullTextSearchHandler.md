@@ -13,11 +13,11 @@ Op het einde van de constructor wordt de callback opgeroepen en wordt een stream
 Voorbeeld van een FTS zonder _queryKeys_ : 
 ```typescript
 const client = new ApiClient(null);
-    const fullTextSearchHandler = new FullTextSearchHandler({
+const fullTextSearchHandler = new FullTextSearchHandler({
         callback: (data) => {},
         apiClient: client,
         queryValues: ['Bob', 'Pieter', 'Ruben']
-    });
+});
 ```
 In dit geval gaat de client ervan uit dat de `Content-Type` van de respons in een RDF-formaat is. (zie opmerking onderaan!).
 
