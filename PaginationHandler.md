@@ -1,7 +1,7 @@
 ## Constructor
 
 De constructor van een PaginationHandler verwacht **2** argumenten:
-* _paginationCallback_ **(verplicht)** = een callback die op het einde van het programma opgeroepen zal worden.
+* _pagedataCallback_ **(verplicht)** = een callback die op het einde van het programma opgeroepen zal worden.
 * _subjectStream_ **(verplicht)** = de subjectstream van de **ApiClient**.
 
 ```typescript
