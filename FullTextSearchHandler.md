@@ -4,7 +4,8 @@ Een constructor van een FullTextSearchHandler (FTS) verwacht **4** argumenten:
 * _callback_ **(verplicht)** = een callback die op het einde van de constructor wordt opgeroepen en een _stream_ zal teruggeven.
 * _apiClient_ **(verplicht)**
 * _queryValues_ **(verplicht)** = een array die waarden bevat die als values worden meegegeven in de querystring.
-* _queryKeys_ **(optioneel)** = een array die waarden bevat die als keys worden meegegeven in de querystring
+* _queryKeys_ **(optioneel)** = een array die waarden bevat die als keys worden meegegeven in de querystring.
+* _fetchQueryURL_ **(optioneel)** = een boolean die aangeeft of de query URL bij vondst, meteen moet gefetched worden. Als dit niet het geval is, dan zal de query URL via de stream teruggegeven worden.
 
 Belangrijk is dat als een array voor _queryKeys_ meegegeven wordt, dat deze dezelfde lengte heeft als de array die voor _queryValues_ wordt meegegeven én dat key-value met elkaar overeenstemmen.
 
@@ -20,7 +21,8 @@ const fullTextSearchHandler = new FullTextSearchHandler({
              }
         },
         apiClient: client,
-        queryValues: ['Bob', 'Pieter', 'Ruben']
+        queryValues: ['Bob', 'Pieter', 'Ruben'],
+        fetchQueryURL: false
 });
 ```
 In dit geval gaat de client ervan uit dat de `Content-Type` van de respons in een RDF-formaat is. (zie opmerking onderaan!).
