@@ -18,7 +18,7 @@ const fullTextSearchHandler = new FullTextSearchHandler({
         callback: (data) => {
              data.stream.on('data', data => {
                   console.log(data);
-             }
+             })
         },
         apiClient: client,
         queryValues: ['Bob', 'Pieter', 'Ruben'],
