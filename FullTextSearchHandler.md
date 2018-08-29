@@ -12,7 +12,7 @@ Belangrijk is dat als een array voor _queryKeys_ meegegeven wordt, dat deze deze
 
 Op het einde van de constructor wordt de callback opgeroepen en wordt een stream meegegeven.
 
-Voorbeeld van een FTS zonder _queryKeys_ : 
+Voorbeeld van een FTS zonder _queryValues_ : 
 ```typescript
 const client = new ApiClient(null);
 const fullTextSearchHandler = new FullTextSearchHandler({
@@ -22,13 +22,12 @@ const fullTextSearchHandler = new FullTextSearchHandler({
              })
         },
         apiClient: client,
-        fetchQueryURL: false,
-        queryValues: ['Bob', 'Pieter', 'Ruben']
+        fetchQueryURL: false
 });
 ```
 In dit geval gaat de client ervan uit dat de `Content-Type` van de respons in een RDF-formaat is. (zie opmerking onderaan!).
 
-Voorbeeld van een FTS mét _queryKeys_ : 
+Voorbeeld van een FTS mét _queryValues_ en _queryKeys_ : 
 ```typescript
 const client = new ApiClient(null);
 const fullTextSearchHandler = new FullTextSearchHandler({
