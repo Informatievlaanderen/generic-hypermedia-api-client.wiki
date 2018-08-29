@@ -1,6 +1,6 @@
 # Constructor
 
-Een constructor van een FullTextSearchHandler (FTS) verwacht **4** argumenten:
+Een constructor van een FullTextSearchHandler (FTS) verwacht **5** argumenten:
 * _callback_ **(verplicht)** = een callback die op het einde van de constructor wordt opgeroepen en een _stream_ zal teruggeven.
 * _apiClient_ **(verplicht)**
 * _fetchQueryURL_ **(verplicht)** = een boolean die aangeeft of de query URL bij vondst, meteen moet gefetched worden. Als dit niet het geval is, dan zal de query URL via de stream teruggegeven worden.
