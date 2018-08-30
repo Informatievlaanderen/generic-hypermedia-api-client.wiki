@@ -1,7 +1,3 @@
-# TODO
-
-* Controle prioriteiten van de URLs
-
 ## Constructor
 
 Een constructor van een MetadataHandler verwacht **3** argumenten:
